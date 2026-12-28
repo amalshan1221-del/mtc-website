@@ -478,7 +478,7 @@ html[lang="ar"] .branch .badge { letter-spacing: 0; }
 .mv .card { padding: 40px; }
 .mv .card h3 { font-size: 24px; }
 .mv .card p { font-size: 17px; }
-.timeline { position: relative; display: grid; gap: 28px; padding-inline-start: 36px; }
+ol.timeline { position: relative; display: grid; gap: 28px; padding-inline-start: 36px; }
 .timeline::before { content: ""; position: absolute; inset-inline-start: 9px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--green), var(--green-soft)); }
 .timeline li { position: relative; }
 .timeline li::before { content: ""; position: absolute; inset-inline-start: -36px; top: 5px; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 5px solid var(--green); }
@@ -1139,3 +1139,6 @@ html[dir="rtl"] .hero-bg::after {
 /* Category card photos: keep products visible, leave the badge corner (bottom-left; bottom-right in Arabic) clean */
 .cat-photo img { object-position: right center; }
 html[dir="rtl"] .cat-photo img { object-position: left center; }
+
+/* Even line breaks in section headlines (no single word left on the last line) */
+h2, .page-hero h1 { text-wrap: balance; }
