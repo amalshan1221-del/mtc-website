@@ -1,8 +1,8 @@
 /* MTC brand portfolio — edit this file to add or change brands. No other changes are needed.
 
    1. FEATURED LOGOS (the logo grid at the top of the Brands page)
-      Add a line:  { name: "Brand", logo: "img/brands/file.png" },
-      Put the logo file (PNG on white, about 640 px wide) in img/brands/. Aim for 12–18 logos.
+      Add a line:  { name: "Brand", logo: "assets/img/brands/file.png" },
+      Put the logo file (PNG on white, about 640 px wide) in assets/img/brands/. Aim for 12–18 logos.
 
    2. BRAND DIRECTORY (the searchable list by category)
       Add a line in the right category:  "Brand name",
@@ -22,22 +22,22 @@ window.MTC_BRANDS = {
   ],
 
   featured: [
-    { name: "PepsiCo",    logo: "img/brands/pepsico.png",    alt: "PepsiCo: Pepsi, 7UP, Mirinda and Aquafina" },
-    { name: "Coca-Cola",  logo: "img/brands/coca-cola.png" },
-    { name: "Nescafé",    logo: "img/brands/nescafe.png" },
-    { name: "Lipton",     logo: "img/brands/lipton.png" },
-    { name: "Saudia",     logo: "img/brands/saudia.png" },
-    { name: "Puck",       logo: "img/brands/puck.png" },
-    { name: "Red Bull",   logo: "img/brands/red-bull.png" },
-    { name: "Dove",       logo: "img/brands/dove.png" },
-    { name: "Indomie",    logo: "img/brands/indomie.png" },
-    { name: "Suntop",     logo: "img/brands/suntop.png" },
-    { name: "Kinza Cola", logo: "img/brands/kinza.png" },
-    { name: "Mehran",     logo: "img/brands/mehran.png" },
-    { name: "India Gate", logo: "img/brands/india-gate.png" },
-    { name: "Barbican",   logo: "img/brands/barbican.png" },
-    { name: "Moussy",     logo: "img/brands/moussy.png" },
-    { name: "Code Red",   logo: "img/brands/code-red.png",   alt: "Mountain Dew Code Red" }
+    { name: "PepsiCo",    logo: "assets/img/brands/pepsico.png",    alt: "PepsiCo: Pepsi, 7UP, Mirinda and Aquafina" },
+    { name: "Coca-Cola",  logo: "assets/img/brands/coca-cola.png" },
+    { name: "Nescafé",    logo: "assets/img/brands/nescafe.png" },
+    { name: "Lipton",     logo: "assets/img/brands/lipton.png" },
+    { name: "Saudia",     logo: "assets/img/brands/saudia.png" },
+    { name: "Puck",       logo: "assets/img/brands/puck.png" },
+    { name: "Red Bull",   logo: "assets/img/brands/red-bull.png" },
+    { name: "Dove",       logo: "assets/img/brands/dove.png" },
+    { name: "Indomie",    logo: "assets/img/brands/indomie.png" },
+    { name: "Suntop",     logo: "assets/img/brands/suntop.png" },
+    { name: "Kinza Cola", logo: "assets/img/brands/kinza.png" },
+    { name: "Mehran",     logo: "assets/img/brands/mehran.png" },
+    { name: "India Gate", logo: "assets/img/brands/india-gate.png" },
+    { name: "Barbican",   logo: "assets/img/brands/barbican.png" },
+    { name: "Moussy",     logo: "assets/img/brands/moussy.png" },
+    { name: "Code Red",   logo: "assets/img/brands/code-red.png",   alt: "Mountain Dew Code Red" }
   ],
 
   brands: {
