@@ -10,8 +10,18 @@
   "use strict";
 
   /* ---- Contact settings: change these two lines if your numbers change ---- */
-  var WHATSAPP = "966547242394";               // international format, digits only
+  var WHATSAPP = "966537607513";               // international format, digits only
   var EMAIL = "foodmoderntrading@gmail.com";
+
+  /* ---- Ready-to-send WhatsApp messages: [English, Arabic] ---- */
+  var MESSAGES = {
+    wholesale: ["Hello MTC, we would like to discuss wholesale supply for our business. Please share your price list and the next steps.", "مرحبًا، نرغب في مناقشة التوريد بالجملة لمنشأتنا. نرجو تزويدنا بقائمة الأسعار والخطوات التالية."],
+    general: ["Hello MTC, I would like to speak with a member of your team.", "مرحبًا، أود التحدث مع أحد أعضاء فريقكم."],
+    product: ["Hello MTC, please confirm the wholesale price and availability of this product: ", "مرحبًا، نرجو تأكيد سعر الجملة وتوفر هذا المنتج: "],
+    branch: ["Hello MTC, please connect me with your nearest branch. My city is: ", "مرحبًا، نرجو توجيهي إلى أقرب فرع لديكم. مدينتي هي: "],
+    price: ["Hello MTC,\nPlease share your wholesale price and availability for:\n", "مرحبًا،\nنرجو تزويدنا بسعر الجملة والتوفر للمنتج:\n"],
+    profile: ["Hello MTC, please share your company profile.", "مرحبًا، نرجو تزويدنا بالملف التعريفي للشركة."]
+  };
 
   var root = document.documentElement;
   var LANG_KEY = "mtc-lang";
@@ -19,6 +29,9 @@
 
   function lang() { return root.lang === "ar" ? "ar" : "en"; }
   function t(en, ar) { return lang() === "ar" ? ar : en; }
+  function message(key) { return t(MESSAGES[key][0], MESSAGES[key][1]); }
+  function waLink(text) { return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text); }
+  function priceMessage(name, code) { return message("price") + "*" + name + "*" + (code ? "\n" + t("Product code: ", "رمز المنتج: ") + code : ""); }
 
   /* ---------- Language ---------- */
   // Remember the English value of every translatable attribute once.
@@ -334,7 +347,6 @@
     function card(p) {
       var c = cats[p.cat] || { icon: "", en: "", ar: "" }, u = UNITS[p.unit];
       var arName = p.ar || p.en;
-      var msg = "Hello MTC, I would like a wholesale price and availability for: " + p.en + " (code " + p.code + ")";
       // Brand photo when we have one (assets/img/products/), otherwise the category photo
       var media = p.img
         ? '<div class="sku-media is-brand"><img src="assets/img/products/' + esc(p.img) + '" alt="" loading="lazy" decoding="async" width="400" height="400"></div>'
@@ -347,7 +359,7 @@
         (p.ar ? '<p class="sku-alt"><span lang="en" dir="rtl">' + esc(p.ar) + '</span><span lang="ar" dir="ltr">' + esc(p.en) + '</span></p>' : "") +
         '<div class="sku-foot">' +
           (u ? '<span class="sku-unit"><span lang="en">Unit: ' + u[0] + '</span><span lang="ar">الوحدة: ' + u[1] + '</span></span>' : '<span></span>') +
-          '<a class="btn btn-wa sku-wa" href="https://wa.me/' + WHATSAPP + "?text=" + encodeURIComponent(msg) + '" target="_blank" rel="noopener" data-wa-product>' +
+          '<a class="btn btn-wa sku-wa" href="' + waLink(priceMessage(p.en, p.code)) + '" target="_blank" rel="noopener" data-wa-product>' +
             waSvg + '<span lang="en">Ask price</span><span lang="ar">اطلب السعر</span></a>' +
         "</div></article>";
     }
@@ -435,18 +447,20 @@
       if (!form.checkValidity()) { form.reportValidity(); return; }
       var via = (e.submitter && e.submitter.getAttribute("data-send")) || "whatsapp";
       var subject = t(form.getAttribute("data-subject-en"), form.getAttribute("data-subject-ar"));
-      var lines = [subject, ""];
+      var details = [];
       form.querySelectorAll("input, select, textarea").forEach(function (f) {
         if (!f.name || !f.value || f.type === "hidden") return;
         var label = visibleText(form.querySelector('label[for="' + f.id + '"]')) || f.name;
         var val = f.tagName === "SELECT" ? f.options[f.selectedIndex].textContent : f.value;
-        lines.push(label + ": " + val.trim());
+        details.push(label + ": " + val.trim());
       });
-      var body = lines.join("\n");
       if (via === "email") {
+        var body = [t("Dear MTC team,", "السادة فريق شركة التجارة الحديثة،"), "", t("Please find our enquiry below.", "نرجو الاطلاع على استفسارنا أدناه."), ""]
+          .concat(details, ["", t("Kind regards", "مع خالص التحية")]).join("\n");
         window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       } else {
-        window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(body), "_blank", "noopener");
+        var text = [t("Hello MTC,", "مرحبًا،"), "", "*" + subject + "*"].concat(details, ["", t("Thank you.", "شكرًا لكم.")]).join("\n");
+        window.open(waLink(text), "_blank", "noopener");
       }
       if (status) {
         status.textContent = via === "email"
@@ -457,16 +471,16 @@
     });
   });
 
-  /* ---------- Product enquiry links: message in the current language ---------- */
+  /* ---------- WhatsApp links: message in the current language ---------- */
   document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest("[data-wa]");
+    if (link) { link.href = waLink(message(link.getAttribute("data-wa"))); return; }
     var a = e.target.closest && e.target.closest("[data-wa-product]");
     if (!a) return;
     var card = a.closest(".product-card, .sku");
     var name = card ? visibleText(card.querySelector("h3")) : a.getAttribute("data-wa-product");
     var code = card && card.getAttribute("data-code");
-    if (code) name += t(" (code " + code + ")", " (رمز " + code + ")");
-    var msg = t("Hello MTC, I would like a wholesale price and availability for: ", "مرحبًا، أرغب في معرفة سعر الجملة والتوفر للمنتج: ") + name;
-    a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+    a.href = waLink(priceMessage(name, code));
   });
 
   /* ---------- Company profile: if the PDF hasn't been uploaded yet, request it on WhatsApp ---------- */
@@ -477,7 +491,7 @@
         a.removeAttribute("download");
         a.target = "_blank";
         a.rel = "noopener";
-        a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hello MTC, please send me your company profile. / مرحبًا، أرجو إرسال الملف التعريفي للشركة.");
+        a.href = waLink(message("profile"));
       });
     };
     if (location.protocol === "file:") { fallback(); }
